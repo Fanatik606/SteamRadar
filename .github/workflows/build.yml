@@ -21,7 +21,9 @@ jobs:
         with:
           gradle-version: "8.9"
       - name: Unpack project
-        run: unzip -q source.zip
+        run: |
+          unzip -q source.zip
+          cp SteamApi.kt SteamRadar/app/src/main/java/ru/steamradar/app/SteamApi.kt
       - name: Build APK
         working-directory: SteamRadar
         run: gradle --no-daemon assembleDebug
