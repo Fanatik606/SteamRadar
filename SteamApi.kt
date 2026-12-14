@@ -138,7 +138,9 @@ object SteamApi {
 
     private fun formatPrice(value: Long, currency: String): String {
         if (value <= 0L) return "бесплатно"
-        val amount = NumberFormat.getIntegerInstance(Locale("ru", "KZ")).format(value)
+        // Steam передаёт цены в KZT в тийынах: 100 единиц = 1 тенге.
+        val normalizedValue = if (currency.equals("KZT", ignoreCase = true)) value / 100L else value
+        val amount = NumberFormat.getIntegerInstance(Locale("ru", "KZ")).format(normalizedValue)
         return when (currency.uppercase(Locale.ROOT)) {
             "KZT" -> "$amount ₸"
             "RUB" -> "$amount ₽"
